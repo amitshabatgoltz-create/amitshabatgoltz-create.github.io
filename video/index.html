@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9Q9aKUxG+FCE2E9IGDiTzlUPI3r6OPnUlVKDb8Ajsvg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pRP8YVI1lZlm2Xa2PqYy/uICC0Vy8vmlXKdFs7SUa58='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:">
 <title>איך עושים סרטון טיקטוק עם AI – בחינם</title>
 <meta name="description" content="מדריך שלב אחרי שלב: סרטון טיקטוק מצויר עם קול, בעזרת קלוד – בחינם. פרומפט מוכן להעתקה.">
 <meta property="og:title" content="איך עושים סרטון טיקטוק עם AI – בחינם">
@@ -59,6 +59,7 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
 .s3 div{background:#F1F0FD;border-radius:14px;padding:14px;font-weight:500;display:flex;gap:10px;align-items:center}
 .s3 b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font:800 17px 'Rubik',Arial;display:flex;align-items:center;justify-content:center}
 @media (max-width:700px){.s3{grid-template-columns:1fr}}
+.pro{border:2px dashed var(--brand)}
 .demo video{display:block;width:100%;max-width:340px;margin:12px auto 6px;border-radius:18px;aspect-ratio:9/16;background:#000}
 .dm-p{margin:0}.dm-s{margin:0;text-align:center;color:var(--soft);font-size:15.5px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 10px}
@@ -201,6 +202,44 @@ a.copy.go{text-decoration:none;margin:0}
   </ol>
  </div></div>
 
+ <div class="step pro"><div class="n">+</div><div class="body">
+  <h2>יש לכם מנוי בתשלום? ככה זה יוצא כמו בסרטון שלי</h2>
+  <p class="dm-p">עם <b>Claude Code</b> (רק במנוי בתשלום, כמו Pro) קלוד עובד על המחשב שלכם בעצמו: מייצר קול אמיתי, ושומר סרטון mp4 מוכן <b>עם הדיבורים</b> – בלי להקליט כלום.</p>
+  <ol class="do">
+   <li>מורידים את <a href="https://claude.com/download" target="_blank" rel="noopener">אפליקציית Claude למחשב</a>, נכנסים עם החשבון ועוברים ללשונית <b>Code</b></li>
+   <li>בוחרים תיקייה ריקה (למשל "הסרטון שלי")</li>
+   <li>מעתיקים את הפרומפט הזה, ממלאים את החוק של העיר ושולחים:</li>
+  </ol>
+  <button class="copy" id="copy2" type="button">להעתיק את הפרומפט ל-Claude Code</button>
+  <details><summary>לראות את הפרומפט</summary>
+<pre id="prompt2">תבנה לי סרטון טיקטוק בסגנון הטרנד "בעיר הזאת", ותשמור אותו כקובץ mp4 בתיקייה הזאת.
+
+החוק המטורף של העיר: <span class="fill">[למשל: "בעיר הזאת משלמים לך כסף על הציון במבחן"]</span>
+
+== הסיפור (45–60 שניות) ==
+קריין פותח "בעיר הזאת..." + החוק. ילד מציג את עצמו בגוף ראשון ומספר על בעיה ענקית, מנסה לפתור אותה בדרכים מצחיקות שנגמרות יותר גרוע, רגע לחוץ, טוויסט מפתיע, וסוף עם "תעקבו לחלק 2". את כל השאר תמציא לבד.
+
+== תמונה ==
+- three.js, אנכי 1080x1920. דמויות בסגנון רובלוקס מקוביות, עם פנים מצוירות ובגדים בצבעים שונים, שהולכות, קופצות ומגיבות.
+- מקומות מלאים בתלת-ממד (כיתה, חדר, רחוב), מצלמה שזזה כל 1–2 שניות.
+
+== קול ==
+- תתקין edge-tts ותיצור קובץ קול לכל משפט: קריין he-IL-AvriNeural, ולכל דמות קול או גובה אחר (he-IL-AvriNeural / he-IL-HilaNeural).
+- תשמור את הזמנים של כל מילה, והתמונה והכתוביות מסונכרנות לקול.
+
+== כתוביות ==
+- 2 מילים בכל פעם, גדול באמצע המסך, לבן עם קו שחור עבה, מילה חשובה בצהוב. עברית מימין לשמאל.
+
+== איך לייצר ==
+- תצלם כל פריים מהדפדפן (Chrome headless או Playwright, 30 פריימים בשנייה) ותחבר עם ffmpeg לקובץ mp4 אחד עם הקול.
+- לפני שאתה מסיים: תסתכל על כמה פריימים ותתקן מה שלא נראה טוב.
+- בלי שמות אמיתיים ובלי לוגואים של אחרים.
+
+(פרומפט מ-@my.notebooks בטיקטוק)</pre>
+  </details>
+  <div class="tip">קלוד יבקש אישור לפני שהוא מתקין דברים או מריץ פקודות – זה רגיל, מאשרים. זה יכול לקחת כמה דקות.</div>
+ </div></div>
+
  <div class="step"><div class="n">?</div><div class="body">
   <h2>אם משהו לא עובד</h2>
   <ul class="fix">
@@ -215,6 +254,6 @@ a.copy.go{text-decoration:none;margin:0}
 
  <p class="end">אהבתם? תעקבו בטיקטוק – <a href="https://www.tiktok.com/@my.notebooks" target="_blank" rel="noopener">‎@my.notebooks</a></p>
 </main>
-<script>document.getElementById('copy').addEventListener('click',function(){var b=this,t=document.getElementById('prompt').innerText;function done(){b.textContent='הועתק ✓ עכשיו מדביקים בקלוד';b.classList.add('ok');setTimeout(function(){b.textContent='להעתיק את הפרומפט';b.classList.remove('ok')},3000)}function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,old)}else{old()}});</script>
+<script>function wire(bid,pid,label){var b=document.getElementById(bid);if(!b)return;b.addEventListener('click',function(){var t=document.getElementById(pid).innerText;function done(){b.textContent='הועתק ✓ עכשיו מדביקים בקלוד';b.classList.add('ok');setTimeout(function(){b.textContent=label;b.classList.remove('ok')},3000)}function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,old)}else{old()}})}wire('copy','prompt','להעתיק את הפרומפט');wire('copy2','prompt2','להעתיק את הפרומפט ל-Claude Code');</script>
 </body>
 </html>
