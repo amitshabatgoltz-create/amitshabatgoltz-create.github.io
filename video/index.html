@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OgX9bya9i5qzpMXcLjMcQJ2esAVYeXk9Ug15PtqVZZM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+<title>איך עושים סרטון טיקטוק עם AI – בחינם</title>
+<meta name="description" content="מדריך קצר: סרטון טיקטוק מצויר עם קלוד, בחינם. פרומפט מוכן להעתקה, איך מקליטים ואיך מוסיפים קול.">
+<meta property="og:title" content="איך עושים סרטון טיקטוק עם AI – בחינם">
+<meta property="og:description" content="פרומפט מוכן להעתקה + 3 צעדים פשוטים">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#16233F;--soft:#4A5568;--brand:#5048D8;--paper:#F7F6FB;--line:#E3E1EF}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Heebo',Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0;line-height:1.2}
+.hero{background:linear-gradient(135deg,#5048D8,#8A5CF0);color:#fff;padding:48px 20px 56px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,50px);font-weight:800}
+.hero p{margin:12px auto 0;max-width:620px;font-size:20px;opacity:.93}
+.by{display:inline-block;margin-top:18px;background:rgba(255,255,255,.18);padding:6px 16px;border-radius:99px;font-weight:700;color:#fff;text-decoration:none}
+main{max-width:860px;margin:-28px auto 0;padding:0 16px 40px;display:flex;flex-direction:column;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.num{width:40px;height:40px;border-radius:50%;background:#EEEDF8;color:var(--brand);font:800 20px 'Rubik',Arial;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:4px}.step p{margin:0;color:var(--soft);font-size:16.5px}
+h2{font-size:26px;margin-bottom:6px}
+.sub{margin:0 0 16px;color:var(--soft)}
+.copy{display:flex;align-items:center;gap:8px;margin:0 0 12px auto;background:var(--brand);color:#fff;border:0;border-radius:14px;padding:12px 22px;font:700 18px 'Rubik',Arial;cursor:pointer}
+.copy.ok{background:#1E8E5A}
+pre{margin:0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var(--line);border-radius:16px;padding:18px;font:15.5px/1.7 'Heebo',Arial,sans-serif;max-height:440px;overflow:auto}
+.fill{background:#FFF3C4;border-radius:5px;padding:0 3px}
+ul.tips{margin:0;padding:0 22px 0 0;display:flex;flex-direction:column;gap:8px}
+ul.tips b{color:var(--ink)}
+.end{text-align:center;color:var(--soft);font-size:16px}
+.end a{color:var(--brand);font-weight:700;text-decoration:none}
+.nb{display:flex;gap:16px;align-items:center;background:#F1F0FD;border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.nb img{width:48px;height:48px;border-radius:12px}
+.nb b{display:block;font-family:'Rubik',Arial;font-size:19px}.nb span{color:var(--soft);font-size:16px}
+@media (max-width:700px){.steps{grid-template-columns:1fr}.card{padding:20px}pre{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <h1>סרטון טיקטוק עם AI – בחינם</h1>
+ <p>מעתיקים פרומפט, קלוד מצייר את הסרטון, ואתם רק מקליטים. בלי תוכנות ובלי לשלם.</p>
+ <a class="by" href="https://www.tiktok.com/@my.notebooks" target="_blank" rel="noopener">מדריך של ‎@my.notebooks</a>
+</div>
+<main>
+ <div class="steps">
+  <div class="step"><div class="num">1</div><h3>מעתיקים לקלוד</h3><p>מעתיקים את הפרומפט למטה, ממלאים את החלקים הצהובים, ומדביקים ב-claude.ai.</p></div>
+  <div class="step"><div class="num">2</div><h3>מקליטים את המסך</h3><p>קלוד בונה דף שהסרטון רץ בו. פותחים אותו על כל המסך ומקליטים (במחשב: Win+Alt+R).</p></div>
+  <div class="step"><div class="num">3</div><h3>קול ומוזיקה</h3><p>מוסיפים בטיקטוק או ב-CapCut: מקליטים קול בעצמכם או משתמשים ב"טקסט לדיבור".</p></div>
+ </div>
+
+ <div class="card">
+  <h2>הפרומפט</h2>
+  <p class="sub">לוחצים "להעתיק", ומחליפים את מה שבסוגריים בצהוב במה שאתם רוצים.</p>
+  <button class="copy" id="copy" type="button">להעתיק את הפרומפט</button>
+<pre id="prompt">אני רוצה שתבנה לי סרטון טיקטוק מצויר, כדף HTML אחד שרץ לבד (Artifact).
+
+== הסרטון שלי ==
+על מה: <span class="fill">[במשפט אחד]</span>
+למי: <span class="fill">[למשל: ילדים בכיתות ז'–ט']</span>
+מה שיעשו אחרי שראו: <span class="fill">[למשל: לעקוב אחריי]</span>
+
+== הסיפור ==
+סצנה 1: <span class="fill">[מה רואים]</span> – <span class="fill">[מה אומרים]</span>
+סצנה 2: <span class="fill">[מה רואים]</span> – <span class="fill">[מה אומרים]</span>
+סצנה 3: <span class="fill">[מה רואים]</span> – <span class="fill">[מה אומרים]</span>
+(אם אין לי סיפור – תמציא אחד מצחיק בסגנון "בעיר הזאת…")
+
+== איך זה נראה ==
+- אנכי, ממלא את המסך כמו טיקטוק (9:16), בין 30 ל-45 שניות.
+- דמויות מצוירות פשוטות עם פרצופים שמראים רגש, שזזות באמת: הולכות, קופצות, מגיבות.
+- רקע מלא: בית ספר, כיתה, רחוב.
+- מתחיל לבד, בלי כפתורים, ורץ פעם אחת עד הסוף.
+
+== כתוביות ==
+- כל מה שאומרים מופיע על המסך: 2–3 מילים בכל פעם, לבן עם קו שחור, מילה אחת בצהוב.
+- שם מעל כל דמות.
+- הכל בעברית, מימין לשמאל.
+
+== כללים ==
+- כבר בשנייה הראשונה משהו קורה.
+- חיתוך כל 1–2 שניות, בלי רגעים ריקים.
+- הסיפור לפי הסדר: קודם למה, אחר כך מה קרה.
+- בסוף: <span class="fill">[מה לכתוב, למשל "תעקבו לחלק 2"]</span>
+- בלי שמות אמיתיים ובלי לוגואים של אחרים.
+
+== בסוף תן לי ==
+1. את הדף.
+2. את כל הטקסט שהדמויות אומרות, לפי הסדר, כדי שאקליט קול.
+
+(פרומפט מ-@my.notebooks בטיקטוק)</pre>
+ </div>
+
+ <div class="card">
+  <h2>אם משהו לא עובד</h2>
+  <ul class="tips">
+   <li><b>קלוד נעצר באמצע?</b> כותבים לו "תמשיך".</li>
+   <li><b>הדמויות לא זזות?</b> כותבים "הדמויות עומדות במקום, תגרום להן ללכת ולקפוץ".</li>
+   <li><b>נגמרו ההודעות?</b> בגרסה החינמית יש הגבלה. מחכים כמה שעות וממשיכים באותה שיחה.</li>
+   <li><b>רוצים לשנות משהו?</b> פשוט כותבים מה, למשל "תעשה את הרקע לילה".</li>
+  </ul>
+ </div>
+
+ <a class="nb" href="https://amitshabatgoltz-create.github.io/my-notebooks/?src=guide" target="_blank" rel="noopener">
+  <img src="/icon-192.png" alt="">
+  <div><b>ואם אתם תלמידים – המחברות שלי</b><span>מחברות, יומן מבחנים וצילום לוח שהופך לטקסט. בחינם.</span></div>
+ </a>
+
+ <p class="end">אהבתם? תעקבו בטיקטוק – <a href="https://www.tiktok.com/@my.notebooks" target="_blank" rel="noopener">‎@my.notebooks</a></p>
+</main>
+<script>document.getElementById('copy').addEventListener('click',function(){var b=this,t=document.getElementById('prompt').innerText;function done(){b.textContent='הועתק ✓';b.classList.add('ok');setTimeout(function(){b.textContent='להעתיק את הפרומפט';b.classList.remove('ok')},2500)}function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,old)}else{old()}});</script>
+</body>
+</html>
