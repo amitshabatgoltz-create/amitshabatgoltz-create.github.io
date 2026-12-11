@@ -53,6 +53,12 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
 .end{text-align:center;color:var(--soft);font-size:16px}
 .end a{color:var(--brand);font-weight:700;text-decoration:none}
 @media (max-width:700px){.step{flex-direction:column;align-items:flex-start;gap:6px;padding:20px}.n{width:42px;flex:0 0 42px}.two{grid-template-columns:1fr}}
+.short{background:#fff;border:2px solid var(--brand);border-radius:22px;padding:22px 24px}
+.short h2{font-size:23px;margin-bottom:14px}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.s3 div{background:#F1F0FD;border-radius:14px;padding:14px;font-weight:500;display:flex;gap:10px;align-items:center}
+.s3 b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font:800 17px 'Rubik',Arial;display:flex;align-items:center;justify-content:center}
+@media (max-width:700px){.s3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -62,6 +68,10 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
  <a class="by" href="https://www.tiktok.com/@my.notebooks" target="_blank" rel="noopener">מדריך של ‎@my.notebooks</a>
 </div>
 <main>
+ <div class="short">
+  <h2>בקצרה – קלוד עושה הכל, גם את הדיבורים</h2>
+  <div class="s3"><div><b>1</b>מעתיקים את הפרומפט לקלוד</div><div><b>2</b>כותבים על מה הסרטון במשפט אחד</div><div><b>3</b>מקליטים את המסך כשהסרטון רץ</div></div>
+ </div>
  <div class="need">
   <h2>מה צריך</h2>
   <ul>
@@ -94,18 +104,15 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
 <pre id="prompt">אני רוצה שתבנה לי סרטון טיקטוק מצויר עם קול, כדף HTML אחד (Artifact).
 
 == הסרטון שלי ==
-על מה: <span class="fill">[במשפט אחד]</span>
-למי: <span class="fill">[למשל: ילדים בכיתות ז'–ט']</span>
-מה שיעשו אחרי שראו: <span class="fill">[למשל: לעקוב אחריי]</span>
+על מה: <span class="fill">[במשפט אחד – למשל: "חתול שמפחד ממבחן במתמטיקה"]</span>
 
-== הסיפור ==
-<span class="fill">[סצנה אחרי סצנה: מה רואים ומה אומרים. אם אין לי – תמציא סיפור מצחיק בסגנון "בעיר הזאת…"]</span>
+את כל השאר אתה ממציא לבד: סיפור מצחיק בסגנון "בעיר הזאת…", דמויות, מה כל אחד אומר, וסוף עם "תעקבו לחלק 2".
 
 == איך זה נראה ==
 - אנכי, ממלא את המסך כמו טיקטוק (9:16), בין 30 ל-45 שניות.
 - דמויות מצוירות פשוטות עם פרצופים שמראים רגש, שזזות באמת: הולכות, קופצות, מגיבות.
 - רקע מלא: בית ספר, כיתה, רחוב.
-- בהתחלה כפתור גדול "התחל". לוחצים – הוא נעלם, והסרטון רץ פעם אחת עד הסוף.
+- בהתחלה כפתור גדול "התחל" (הדפדפן לא נותן לדבר בלי לחיצה). לוחצים – הוא נעלם, והסרטון רץ פעם אחת עד הסוף.
 
 == קול ==
 - הדמויות מדברות בקול עם speechSynthesis של הדפדפן, בעברית (he-IL).
@@ -120,7 +127,6 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
 - כבר בשנייה הראשונה משהו קורה.
 - חיתוך כל 1–2 שניות, בלי רגעים ריקים.
 - הסיפור לפי הסדר: קודם למה, אחר כך מה קרה.
-- בסוף: <span class="fill">[מה לכתוב, למשל "תעקבו לחלק 2"]</span>
 - בלי שמות אמיתיים ובלי לוגואים של אחרים.
 
 (פרומפט מ-@my.notebooks בטיקטוק)</pre>
@@ -128,13 +134,11 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
  </div></div>
 
  <div class="step"><div class="n">3</div><div class="body">
-  <h2>ממלאים את החלקים שלכם</h2>
+  <h2>כותבים על מה הסרטון ושולחים</h2>
   <ol class="do">
-   <li>בפרומפט שהדבקתם יש סוגריים מרובעים <b>[ ]</b> – מחליפים כל אחד במה שאתם רוצים</li>
-   <li>אין לכם רעיון לסיפור? משאירים את זה, וקלוד ימציא לבד</li>
-   <li>עכשיו שולחים (<span class="key">Enter</span>)</li>
+   <li>בפרומפט יש מקום אחד בסוגריים <b>[ ]</b> – כותבים שם במשפט אחד על מה הסרטון</li>
+   <li>שולחים (<span class="key">Enter</span>). את הסיפור, הדמויות והדיבורים קלוד ממציא לבד</li>
   </ol>
-  <div class="ex"><b>דוגמה:</b> על מה: "חתול שמפחד ממבחן במתמטיקה" · למי: "ילדים בכיתה ז'" · מה שיעשו: "לעקוב לעוד סרטונים"</div>
  </div></div>
 
  <div class="step"><div class="n">4</div><div class="body">
