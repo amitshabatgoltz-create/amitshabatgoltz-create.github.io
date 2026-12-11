@@ -73,8 +73,8 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
   <div><b>ואם אתם תלמידים – המחברות שלי</b><span>מחברות, יומן מבחנים וצילום לוח שהופך לטקסט. בחינם.</span></div>
  </a>
  <div class="short">
-  <h2>בקצרה – קלוד עושה הכל, גם את הדיבורים</h2>
-  <div class="s3"><div><b>1</b>מעתיקים את הפרומפט לקלוד</div><div><b>2</b>כותבים על מה הסרטון במשפט אחד</div><div><b>3</b>מקליטים את המסך כשהסרטון רץ</div></div>
+  <h2>בקצרה – קלוד עושה הכל</h2>
+  <div class="s3"><div><b>1</b>מעתיקים את הפרומפט לקלוד</div><div><b>2</b>כותבים על מה הסרטון במשפט אחד</div><div><b>3</b>לוחצים "להוריד את הסרטון"</div></div>
  </div>
  <div class="need">
   <h2>מה צריך</h2>
@@ -116,7 +116,9 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
 - אנכי, ממלא את המסך כמו טיקטוק (9:16), בין 30 ל-45 שניות.
 - דמויות מצוירות פשוטות עם פרצופים שמראים רגש, שזזות באמת: הולכות, קופצות, מגיבות.
 - רקע מלא: בית ספר, כיתה, רחוב.
+- הכל מצויר על canvas אחד (1080x1920).
 - בהתחלה כפתור גדול "התחל" (הדפדפן לא נותן לדבר בלי לחיצה). לוחצים – הוא נעלם, והסרטון רץ פעם אחת עד הסוף.
+- ליד "התחל" כפתור "להוריד את הסרטון": מריץ את הסרטון מההתחלה ומקליט את ה-canvas עם MediaRecorder (canvas.captureStream(30)), ובסוף מוריד קובץ – mp4 אם הדפדפן תומך (MediaRecorder.isTypeSupported('video/mp4')), אחרת webm. בזמן ההקלטה כתוב "מכין את הסרטון..." מחוץ לסרטון.
 
 == קול ==
 - הדמויות מדברות בקול עם speechSynthesis של הדפדפן, בעברית (he-IL).
@@ -156,15 +158,12 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
  </div></div>
 
  <div class="step"><div class="n">5</div><div class="body">
-  <h2>מקליטים את הסרטון</h2>
+  <h2>מורידים את הסרטון</h2>
   <ol class="do">
-   <li>מגדילים את החלון של הסרטון כמה שאפשר (יש כפתור מסך מלא ליד הסרטון)</li>
-   <li>לוחצים <span dir="ltr" style="unicode-bidi:isolate"><span class="key">Win</span> + <span class="key">Alt</span> + <span class="key">R</span></span> – ההקלטה מתחילה (גם הקול נקלט)</li>
-   <li>לוחצים "התחל" ומחכים עד הסוף</li>
-   <li>לוחצים שוב <span dir="ltr" style="unicode-bidi:isolate"><span class="key">Win</span> + <span class="key">Alt</span> + <span class="key">R</span></span> – ההקלטה נעצרת</li>
-   <li>הסרטון נשמר בתיקייה <b>סרטונים ← Captures</b></li>
+   <li>ליד הסרטון יש כפתור <b>"להוריד את הסרטון"</b> – לוחצים עליו</li>
+   <li>הסרטון רץ פעם אחת מההתחלה, ובסוף הקובץ יורד לבד לתיקייה <b>הורדות</b></li>
   </ol>
-  <div class="tip">רוצים להקליט שוב? מרעננים את הדף (<span class="key">F5</span>), והכפתור "התחל" חוזר.</div>
+  <div class="tip">הקובץ שיורד הוא <b>בלי הקול</b> של הדמויות (הדפדפן לא מאפשר לשמור אותו), אבל כל מה שאומרים כתוב בכתוביות. בטיקטוק מוסיפים מוזיקה או סאונד טרנדי.<br>רוצים גם את הדיבורים? מקליטים את המסך: <span dir="ltr" style="unicode-bidi:isolate"><span class="key">Win</span> + <span class="key">Alt</span> + <span class="key">R</span></span>, לוחצים "התחל", ובסוף שוב <span dir="ltr" style="unicode-bidi:isolate"><span class="key">Win</span> + <span class="key">Alt</span> + <span class="key">R</span></span>.</div>
  </div></div>
 
  <div class="step"><div class="n">6</div><div class="body">
