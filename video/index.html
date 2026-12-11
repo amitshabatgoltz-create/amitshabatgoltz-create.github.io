@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9Q9aKUxG+FCE2E9IGDiTzlUPI3r6OPnUlVKDb8Ajsvg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9Q9aKUxG+FCE2E9IGDiTzlUPI3r6OPnUlVKDb8Ajsvg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:">
 <title>איך עושים סרטון טיקטוק עם AI – בחינם</title>
 <meta name="description" content="מדריך שלב אחרי שלב: סרטון טיקטוק מצויר עם קול, בעזרת קלוד – בחינם. פרומפט מוכן להעתקה.">
 <meta property="og:title" content="איך עושים סרטון טיקטוק עם AI – בחינם">
@@ -59,12 +59,14 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
 .s3 div{background:#F1F0FD;border-radius:14px;padding:14px;font-weight:500;display:flex;gap:10px;align-items:center}
 .s3 b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font:800 17px 'Rubik',Arial;display:flex;align-items:center;justify-content:center}
 @media (max-width:700px){.s3{grid-template-columns:1fr}}
+.demo video{display:block;width:100%;max-width:340px;margin:12px auto 6px;border-radius:18px;aspect-ratio:9/16;background:#000}
+.dm-p{margin:0}.dm-s{margin:0;text-align:center;color:var(--soft);font-size:15.5px}
 </style>
 </head>
 <body>
 <div class="hero">
  <h1>סרטון טיקטוק עם AI – בחינם</h1>
- <p>מדריך שלב אחרי שלב: סרטון מצויר עם דמויות, כתוביות וקול – בלי לצייר ובלי לשלם.</p>
+ <p>סרטון בסגנון "בעיר הזאת" – דמויות רובלוקס, קריין וכתוביות. קלוד עושה הכל, בחינם.</p>
  <a class="by" href="https://www.tiktok.com/@my.notebooks" target="_blank" rel="noopener">מדריך של ‎@my.notebooks</a>
 </div>
 <main>
@@ -74,7 +76,13 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
  </a>
  <div class="short">
   <h2>בקצרה – קלוד עושה הכל</h2>
-  <div class="s3"><div><b>1</b>מעתיקים את הפרומפט לקלוד</div><div><b>2</b>כותבים על מה הסרטון במשפט אחד</div><div><b>3</b>לוחצים "להוריד את הסרטון"</div></div>
+  <div class="s3"><div><b>1</b>מעתיקים את הפרומפט לקלוד</div><div><b>2</b>כותבים את החוק המטורף של העיר</div><div><b>3</b>לוחצים "להוריד את הסרטון"</div></div>
+ </div>
+ <div class="need demo">
+  <h2>דוגמה: סרטון בסגנון "בעיר הזאת"</h2>
+  <p class="dm-p">ככה נראה סרטון בסגנון הזה – עשיתי אותו לטיקטוק שלי. החוק שלו: <b>"בעיר הזאת משלמים לך כסף על הציון במבחן"</b>.</p>
+  <video src="example.mp4" poster="example.jpg" controls playsinline preload="none"></video>
+  <p class="dm-s">מה שתקבלו מקלוד החינמי יהיה פשוט יותר, אבל באותו סגנון.</p>
  </div>
  <div class="need">
   <h2>מה צריך</h2>
@@ -105,34 +113,43 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
    <li><b>לא שולחים עדיין!</b> קודם ממשיכים לשלב 3</li>
   </ol>
   <details><summary>לראות את הפרומפט</summary>
-<pre id="prompt">אני רוצה שתבנה לי סרטון טיקטוק מצויר עם קול, כדף HTML אחד (Artifact).
+<pre id="prompt">אני רוצה שתבנה לי סרטון טיקטוק בסגנון הטרנד "בעיר הזאת", כדף HTML אחד (Artifact).
 
 == הסרטון שלי ==
-על מה: <span class="fill">[במשפט אחד – למשל: "חתול שמפחד ממבחן במתמטיקה"]</span>
+החוק המטורף של העיר: <span class="fill">[במשפט אחד – למשל: "בעיר הזאת משלמים לך כסף על הציון במבחן"]</span>
 
-את כל השאר אתה ממציא לבד: סיפור מצחיק בסגנון "בעיר הזאת…", דמויות, מה כל אחד אומר, וסוף עם "תעקבו לחלק 2".
+את כל השאר אתה ממציא לבד.
+
+== הסיפור (בערך 45–60 שניות) ==
+1. קריין פותח: "בעיר הזאת..." + החוק המטורף, ומה קורה למי שמצליח ולמי שנכשל.
+2. ילד מציג את עצמו בגוף ראשון: "קוראים לי ... ויש לי בעיה ענקית".
+3. הוא מנסה לפתור את זה בדרכים מצחיקות – וכל ניסיון נגמר יותר גרוע.
+4. רגע לחוץ: משהו גדול על הכף (מבחן, תחרות, פרס ענק).
+5. טוויסט: הוא מוצא פתרון מפתיע ומנצח.
+6. סוף מצחיק עם הפתעה אחרונה, ו"תעקבו לחלק 2".
 
 == איך זה נראה ==
-- אנכי, ממלא את המסך כמו טיקטוק (9:16), בין 30 ל-45 שניות.
-- דמויות מצוירות פשוטות עם פרצופים שמראים רגש, שזזות באמת: הולכות, קופצות, מגיבות.
-- רקע מלא: בית ספר, כיתה, רחוב.
-- הכל מצויר על canvas אחד (1080x1920).
+- תלת-ממד עם three.js (מ-cdn.jsdelivr.net), אנכי 1080x1920 כמו טיקטוק.
+- דמויות בסגנון רובלוקס: בנויות מקוביות – ראש מרובע, גוף, ידיים ורגליים. פנים מצוירות על הראש (חיוך, הפתעה, עצב), צבעי בגדים שונים לכל אחד.
+- הדמויות זזות באמת: הולכות (ידיים ורגליים מתנדנדות), קופצות, נבהלות, רוקדות.
+- מקומות מלאים בתלת-ממד: כיתה עם לוח ושולחנות, חדר, רחוב עם בתים. כל סצנה במקום אחר.
+- המצלמה זזה כל הזמן: מתקרבת לפנים כשמישהו מדבר, מתרחקת לתמונה רחבה.
 - בהתחלה כפתור גדול "התחל" (הדפדפן לא נותן לדבר בלי לחיצה). לוחצים – הוא נעלם, והסרטון רץ פעם אחת עד הסוף.
 - ליד "התחל" כפתור "להוריד את הסרטון": מריץ את הסרטון מההתחלה ומקליט את ה-canvas עם MediaRecorder (canvas.captureStream(30)), ובסוף מוריד קובץ – mp4 אם הדפדפן תומך (MediaRecorder.isTypeSupported('video/mp4')), אחרת webm. בזמן ההקלטה כתוב "מכין את הסרטון..." מחוץ לסרטון.
 
 == קול ==
-- הדמויות מדברות בקול עם speechSynthesis של הדפדפן, בעברית (he-IL).
-- קודם לחפש קול שבשם שלו יש "Hila" או "Avri" (הקולות הטובים של Edge), ואם אין – כל קול בעברית.
+- הקריין והדמויות מדברים עם speechSynthesis של הדפדפן, בעברית (he-IL).
+- קודם לחפש קול שבשם שלו יש "Hila" או "Avri" (הקולות הטובים של Edge), ואם אין – כל קול בעברית. לכל דמות גובה קול אחר.
 - כל משפט מחכה שהקודם ייגמר, והתמונה מתקדמת יחד עם הקול.
 
 == כתוביות ==
-- כל מה שאומרים מופיע על המסך: 2–3 מילים בכל פעם, לבן עם קו שחור, מילה אחת בצהוב.
-- שם מעל כל דמות. הכל בעברית, מימין לשמאל.
+- כל מה שאומרים מופיע באמצע המסך: 2 מילים בכל פעם, גדול, לבן עם קו שחור עבה, מילה חשובה בצהוב.
+- הכל בעברית, מימין לשמאל.
 
 == כללים ==
 - כבר בשנייה הראשונה משהו קורה.
-- חיתוך כל 1–2 שניות, בלי רגעים ריקים.
-- הסיפור לפי הסדר: קודם למה, אחר כך מה קרה.
+- חיתוך או תזוזת מצלמה כל 1–2 שניות, בלי רגעים ריקים.
+- הגזמות מטורפות (מיליון שקל, אחוזות, קרטון) – זה מה שמצחיק.
 - בלי שמות אמיתיים ובלי לוגואים של אחרים.
 
 (פרומפט מ-@my.notebooks בטיקטוק)</pre>
@@ -140,11 +157,12 @@ pre{margin:10px 0 0;white-space:pre-wrap;background:#F4F3FA;border:1px solid var
  </div></div>
 
  <div class="step"><div class="n">3</div><div class="body">
-  <h2>כותבים על מה הסרטון ושולחים</h2>
+  <h2>כותבים את החוק של העיר ושולחים</h2>
   <ol class="do">
-   <li>בפרומפט יש מקום אחד בסוגריים <b>[ ]</b> – כותבים שם במשפט אחד על מה הסרטון</li>
+   <li>בפרומפט יש מקום אחד בסוגריים <b>[ ]</b> – כותבים שם את החוק המטורף של העיר שלכם</li>
    <li>שולחים (<span class="key">Enter</span>). את הסיפור, הדמויות והדיבורים קלוד ממציא לבד</li>
   </ol>
+  <div class="ex"><b>רעיונות:</b> "בעיר הזאת מי שמאחר לשיעור הופך לחתול" · "בעיר הזאת הציון שלך מרחף מעל הראש" · "בעיר הזאת המורים הם הילדים"</div>
  </div></div>
 
  <div class="step"><div class="n">4</div><div class="body">
