@@ -15,6 +15,11 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2a55c9
 h1{font:400 clamp(26px,6vw,40px)/1.05 "Secular One",Heebo,sans-serif;margin:14px 0 4px;text-align:center;color:var(--gold);text-shadow:0 3px 0 #0008}
 .sub{text-align:center;margin:0 16px 6px;opacity:.85;font-size:15px}
 .stage{position:relative;container-type:inline-size;margin:8px auto 14px;width:min(calc(100% - 16px),calc(86vh * 9 / 16));aspect-ratio:9/16;background:#000;border:5px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0008}
+.fsw:fullscreen,.fsw.full{background:#000;display:flex;align-items:center;justify-content:center}
+.fsw.full{position:fixed;inset:0;z-index:50}
+.fsw:fullscreen .stage,.fsw.full .stage{margin:0;width:min(100vw,calc(100dvh * 9 / 16));border-width:0;border-radius:0}
+.fs{position:absolute;top:2cqw;left:2cqw;z-index:8;background:#000a;color:#fff;border:2px solid #fff8;border-radius:999px;padding:1.6cqw 3.4cqw;font:700 3.4cqw Heebo,sans-serif;cursor:pointer;min-height:36px}
+.quiz .fs{top:auto;bottom:47%}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #host,#cheer{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s}
 .quiz #main{opacity:0;pointer-events:none}
@@ -68,8 +73,9 @@ h1{font:400 clamp(26px,6vw,40px)/1.05 "Secular One",Heebo,sans-serif;margin:14px
 <body>
 <h1>מי יהיה המלך?</h1>
 <p class="sub">צפו בסרטון עד הסוף – ואז השדרן שואל אתכם שאלות</p>
+<div class="fsw" id="fsw">
 <div class="stage" id="stage">
-  <video id="main" src="video.mp4" controls playsinline preload="metadata"></video>
+  <video id="main" src="video.mp4" controls controlslist="nofullscreen nodownload" disablepictureinpicture playsinline preload="metadata"></video>
   <video id="host" src="talk.mp4" muted loop playsinline preload="auto"></video>
   <audio id="hello" src="hello.mp3" preload="auto"></audio>
   <audio id="luck" src="luck.mp3" preload="auto"></audio>
@@ -79,6 +85,8 @@ h1{font:400 clamp(26px,6vw,40px)/1.05 "Secular One",Heebo,sans-serif;margin:14px
     <div class="panel" id="panel"></div>
     <div class="go" id="go"><button id="gobtn">יאללה, לשאלות!</button></div>
   </div>
+  <button class="fs" id="fs" aria-label="מסך מלא">⛶ מסך מלא</button>
+</div>
 </div>
 <section id="rev" hidden></section>
 <div class="ctl">
@@ -253,7 +261,16 @@ const clip=(id,then)=>{const a=$(id);let done=false;const f=()=>{if(done)return;
   if(!soundOn)return f();try{a.currentTime=0;talk(true);a.onended=f;a.play().catch(f);setTimeout(f,(a.duration||3)*1000+800)}catch(e){f()}};
 $('gobtn').onclick=()=>{go.classList.remove('on');
   clip('hello',()=>{party(true);clip('luck',()=>{party(false);show()})})};
-main.addEventListener('ended',()=>{try{if(document.fullscreenElement)document.exitFullscreen();if(main.webkitDisplayingFullscreen)main.webkitExitFullscreen();localStorage.setItem(KEY,'1')}catch(e){}$('skip').hidden=false;begin(true)});
+const fsw=$('fsw'),fsb=$('fs');
+const isFull=()=>document.fullscreenElement===fsw||document.webkitFullscreenElement===fsw||fsw.classList.contains('full');
+const setFsLabel=()=>{fsb.textContent=isFull()?'✕ יציאה ממסך מלא':'⛶ מסך מלא'};
+fsb.onclick=()=>{try{
+  if(isFull()){if(fsw.classList.contains('full'))fsw.classList.remove('full');else(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else{const r=fsw.requestFullscreen||fsw.webkitRequestFullscreen;if(r){const q=r.call(fsw);if(q&&q.catch)q.catch(()=>fsw.classList.add('full'))}else fsw.classList.add('full')}
+}catch(e){fsw.classList.toggle('full')}setTimeout(setFsLabel,200)};
+document.addEventListener('fullscreenchange',setFsLabel);document.addEventListener('webkitfullscreenchange',setFsLabel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsw.classList.contains('full')){fsw.classList.remove('full');setFsLabel()}});
+main.addEventListener('ended',()=>{try{if(document.fullscreenElement===main)document.exitFullscreen();if(main.webkitDisplayingFullscreen)main.webkitExitFullscreen();localStorage.setItem(KEY,'1')}catch(e){}$('skip').hidden=false;begin(true)});
 $('skip').onclick=()=>{begin(true);stage.scrollIntoView({behavior:'smooth',block:'center'})};
 }
 </script>
