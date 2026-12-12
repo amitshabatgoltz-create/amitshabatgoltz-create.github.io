@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מי יהיה המלך? סרטון וחידון</title>
+<meta name="claude:search" content="סרטון לימודי מונפש על מלכים א' פרק א' – אדוניהו, בת שבע, נתן הנביא והמלכת שלמה – ובסופו חידון אמריקאי. בוחרים תשובה, מקבלים משוב קולי וכתוב: נכון כל הכבוד עם זום על התשובה, או התשובה הנכונה. עיצוב של אולפן טלוויזיה בכחול, אדום וצהוב.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#1d3f9e;--deep:#0f1f55;--red:#e2412f;--gold:#ffd23f;--ok:#21a35a;--bad:#d7263d;--card:#fff;--ink:#14183a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep);overflow-x:clip}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2a55c9 0,var(--blue) 40%,var(--deep) 100%);color:#fff;font:17px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip}
+header{text-align:center;padding:18px 16px 6px}
+h1{font:400 clamp(30px,7vw,48px)/1.05 "Secular One",Heebo,sans-serif;margin:0;color:var(--gold);text-shadow:0 3px 0 #0008}
+header p{margin:6px 0 0;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:10px 16px 40px}
+.stage{position:relative;margin:10px auto;width:min(100%,calc(78vh * 9 / 16));aspect-ratio:9/16;background:#000;border:6px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0008}
+video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.skip{display:none;margin:12px auto 0;background:none;border:2px solid #fff8;color:#fff;border-radius:999px;padding:10px 18px;font:600 15px Heebo,sans-serif;cursor:pointer}
+.skip.on{display:block}
+#quiz{display:none}
+#quiz.on{display:block;animation:pop .5s ease}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 14px;font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:11px;height:11px;border-radius:50%;background:#fff3;border:2px solid #fff6}
+.dots i.ok{background:var(--ok);border-color:#fff}.dots i.bad{background:var(--bad);border-color:#fff}.dots i.cur{border-color:var(--gold);transform:scale(1.25)}
+.score{background:var(--gold);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:800}
+.q{background:var(--card);color:var(--ink);border-radius:20px;padding:22px 18px;box-shadow:0 10px 0 #0003;border-bottom:8px solid var(--red)}
+.q h2{font:400 clamp(22px,5vw,30px)/1.25 "Secular One",Heebo,sans-serif;margin:0 0 18px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}.opts button.zoom{transform:scale(1.07)}}
+.opts button{position:relative;min-height:64px;border:3px solid #c9d3f5;background:#eef2ff;color:var(--ink);border-radius:16px;font:600 18px/1.3 Heebo,sans-serif;padding:12px 14px;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.6,.4,1),background .2s,border-color .2s,opacity .3s}
+.opts button:hover:not(:disabled){border-color:var(--blue);background:#dfe7ff}
+.opts button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.opts button:disabled{cursor:default}
+.opts.done button{opacity:.35}
+.opts button.right{opacity:1;background:var(--ok);border-color:#127a40;color:#fff}
+.opts button.wrong{opacity:1;background:var(--bad);border-color:#9d1427;color:#fff;animation:shake .5s}
+.opts button.zoom{z-index:5;transform:scale(1.2);box-shadow:0 0 0 6px var(--gold),0 18px 40px #0006}
+.msg{min-height:84px;margin-top:18px;text-align:center;font:400 clamp(21px,4.6vw,27px)/1.3 "Secular One",Heebo,sans-serif}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.msg small{display:block;font:600 18px/1.4 Heebo,sans-serif;color:var(--ink);margin-top:4px}
+.next{display:none;margin:10px auto 0;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:800 17px Heebo,sans-serif;cursor:pointer;min-height:44px}
+.next.on{display:block}
+.end{text-align:center}
+.end .big{font:400 clamp(56px,14vw,96px)/1 "Secular One",sans-serif;color:var(--blue);margin:6px 0}
+.end button{margin:10px 6px 0;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:800 17px Heebo,sans-serif;cursor:pointer;min-height:44px}
+.end button.alt{background:var(--blue)}
+.sound{position:fixed;top:10px;left:10px;background:#0006;color:#fff;border:2px solid #fff6;border-radius:999px;padding:8px 14px;font:600 14px Heebo,sans-serif;cursor:pointer;z-index:9}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+@keyframes shake{0%,100%{translate:0}20%{translate:-10px}40%{translate:10px}60%{translate:-7px}80%{translate:7px}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="sound" id="snd" aria-pressed="true">קול: פועל</button>
+<header>
+  <h1>מי יהיה המלך?</h1>
+  <p>צפו בסרטון עד הסוף, ואז עונים על השאלות</p>
+</header>
+<main>
+  <section id="watch">
+    <div class="stage"><video id="vid" src="video.mp4" controls playsinline preload="metadata"></video></div>
+    <button class="skip" id="skip">כבר צפיתי – ישר לשאלות</button>
+  </section>
+  <section id="quiz" aria-live="polite">
+    <div class="top"><div class="dots" id="dots"></div><div class="score" id="score">0 נקודות</div></div>
+    <div class="q" id="card"></div>
+  </section>
+</main>
+<canvas id="fx"></canvas>
+<script>
+{
+const QS=[
+ {q:"לפי שלוש הדרכים לקבל מלכות, למה אדוניהו חשב שמגיע לו להיות המלך?",a:"כי הוא היה הבן הגדול שנשאר – והבכור יורש",o:["כי ה' בחר בו ונביא משח אותו","כי דוד אמר לו שהוא ימלוך","כי העם בחר בו"]},
+ {q:"כשאדוניהו לקח לעצמו רכב, פרשים וחמישים איש שרצו לפניו – מה עשה דוד?",a:"לא אמר לו כלום, אף פעם לא העיר לו",o:["כעס עליו ועצר אותו","שלח את בניהו לעצור אותו","הכריז שאדוניהו יהיה היורש"]},
+ {q:"מי מהבאים כן הוזמן לסעודה של אדוניהו?",a:"יואב שר הצבא",o:["צדוק הכהן","בניהו בן יהוידע","הגיבורים של דוד"]},
+ {q:"למה נתן הנביא אמר לבת שבע שהיא חייבת למהר?",a:"כדי להציל את החיים שלה ושל שלמה",o:["כי דוד עמד למות באותו יום","כי אדוניהו כבר ישב על כיסא המלך","כי העם דרש מלך חדש"]},
+ {q:"באיזה סדר נכנסו לדבר עם דוד המלך?",a:"קודם בת שבע, ואחריה נתן הנביא",o:["קודם נתן הנביא, ואחריו בת שבע","שניהם נכנסו יחד","קודם צדוק הכהן, ואחריו בת שבע"]},
+ {q:"למה נתן נכנס לדוד בזמן שבת שבע עוד דיברה איתו?",a:"כדי לחזק את הדברים שלה, כך שדוד לא יחשוד",o:["כי לא היה לו זמן לחכות","כדי לבקש מבת שבע לצאת","כדי לבשר שאדוניהו ברח"]},
+ {q:"מה מהדברים האלה לא היה חלק מההמלכה של שלמה?",a:"הכתרה בכתר זהב בעין רוגל",o:["רכיבה על הפרדה של המלך","משיחה בשמן בגיחון","תקיעה בשופר וקריאת 'יחי המלך'"]},
+ {q:"מי לקח את קרן השמן ומשח את שלמה?",a:"צדוק הכהן",o:["אביתר הכהן","בניהו בן יהוידע","דוד המלך בעצמו"]},
+ {q:"מי שמע את הרעש מהעיר ושאל 'מדוע קול הקריה הומה'?",a:"יואב",o:["אדוניהו","אביתר הכהן","יונתן בן אביתר"]},
+ {q:"מה הפירוש של 'ויחזק בקרנות המזבח'?",a:"החזיק בפינות המזבח",o:["שבר את המזבח","הקריב קורבן על המזבח","תקע בשופר ליד המזבח"]},
+ {q:"שלמה אמר: 'אם יהיה לבן חיל'. מה זה 'בן חיל'?",a:"איש טוב וישר",o:["חייל בצבא","איש עשיר","בן של שר"]},
+ {q:"איך נגמר הסיפור עם אדוניהו?",a:"השתחווה לשלמה, ושלמה אמר לו 'לך לביתך'",o:["שלמה גירש אותו מהארץ","שלמה מינה אותו לשר הצבא","אדוניהו ברח למצרים"]}
+];
+const $=id=>document.getElementById(id);
+const vid=$('vid'),quiz=$('quiz'),card=$('card'),dots=$('dots'),score=$('score'),snd=$('snd');
+let i=0,pts=0,res=[],order=[],soundOn=true,timer;
+const KEY='king-quiz-watched';
+try{if(localStorage.getItem(KEY))$('skip').classList.add('on')}catch(e){}
+
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+
+/* voice */
+let heVoice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();heVoice=v.find(x=>/^he|^iw/i.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const say=t=>{if(!soundOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=1;speechSynthesis.speak(u)}catch(e){}};
+
+/* sound effects */
+let ac;
+const tone=(f,d,type,at=0,vol=.18)=>{if(!soundOn)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
+const ding=()=>{tone(659,.25,'triangle');tone(880,.25,'triangle',.12);tone(1318,.45,'triangle',.24)};
+const buzz=()=>{tone(180,.35,'sawtooth',0,.1);tone(140,.45,'sawtooth',.18,.1)};
+
+snd.onclick=()=>{soundOn=!soundOn;snd.textContent=soundOn?'קול: פועל':'קול: כבוי';snd.setAttribute('aria-pressed',soundOn);if(!soundOn)try{speechSynthesis.cancel()}catch(e){}};
+
+/* confetti */
+const fx=$('fx'),cx=fx.getContext('2d');let parts=[],raf;
+const confetti=(x,y)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;fx.width=innerWidth;fx.height=innerHeight;const cols=['#ffd23f','#e2412f','#21a35a','#2a55c9','#fff'];for(let k=0;k<90;k++)parts.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,s:Math.random()*8+5,c:cols[k%5],r:Math.random()*6,life:90});cancelAnimationFrame(raf);loop()};
+const loop=()=>{cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life-->0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}if(parts.length)raf=requestAnimationFrame(loop);else cx.clearRect(0,0,fx.width,fx.height)};
+
+const drawDots=()=>{dots.innerHTML=QS.map((_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'cur':''}"></i>`).join('');score.textContent=`${pts} מתוך ${QS.length}`};
+
+const show=()=>{
+  clearTimeout(timer);drawDots();
+  const Q=QS[i];order=shuffle([Q.a,...Q.o]);
+  card.innerHTML=`<h2></h2><div class="opts">${order.map((_,k)=>`<button data-k="${k}"></button>`).join('')}</div><div class="msg" id="msg"></div><button class="next" id="nx">לשאלה הבאה ←</button>`;
+  card.querySelector('h2').textContent=`שאלה ${i+1}: ${Q.q}`;
+  card.querySelectorAll('.opts button').forEach(b=>{b.textContent=order[b.dataset.k];b.onclick=()=>pick(b)});
+  $('nx').onclick=next;
+  card.style.animation='none';card.offsetWidth;card.style.animation='pop .45s ease';
+  say(Q.q);
+};
+
+const pick=b=>{
+  const Q=QS[i],ok=order[b.dataset.k]===Q.a,box=card.querySelector('.opts'),msg=$('msg');
+  box.querySelectorAll('button').forEach(x=>x.disabled=true);box.classList.add('done');
+  res[i]=ok;
+  if(ok){
+    pts++;b.classList.add('right','zoom');
+    msg.className='msg ok';msg.textContent='נכון! כל הכבוד!';
+    ding();say('נכון! כל הכבוד!');
+    const r=b.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);
+    drawDots();timer=setTimeout(next,2600);
+  }else{
+    b.classList.add('wrong');
+    const right=[...box.querySelectorAll('button')].find(x=>order[x.dataset.k]===Q.a);
+    setTimeout(()=>right.classList.add('right','zoom'),500);
+    msg.className='msg bad';msg.innerHTML='לא נכון, לא נורא!<small></small>';
+    msg.querySelector('small').textContent='התשובה הנכונה היא: '+Q.a;
+    buzz();say('לא נכון, לא נורא. התשובה הנכונה היא: '+Q.a.replace(/–/g,','));
+    drawDots();$('nx').classList.add('on');timer=setTimeout(next,6500);
+  }
+};
+
+const next=()=>{clearTimeout(timer);i++;if(i<QS.length)show();else end()};
+
+const end=()=>{
+  drawDots();
+  const pct=pts/QS.length;
+  const line=pct===1?'מושלם! אתם מלכים!':pct>=.7?'כל הכבוד! הבנתם את הסיפור':pct>=.4?'יפה! שווה לראות שוב את הסרטון':'לא נורא – צפו שוב ונסו שוב!';
+  card.innerHTML=`<div class="end"><h2>סיימתם את החידון!</h2><div class="big">${pts}/${QS.length}</div><p style="font-size:20px;font-weight:600">${line}</p><button id="again">לשחק שוב</button><button class="alt" id="rew">לצפות שוב בסרטון</button></div>`;
+  say(`סיימתם! ענית נכון על ${pts} מתוך ${QS.length} שאלות. ${line}`);
+  if(pct>=.7)confetti(innerWidth/2,innerHeight/3);
+  $('again').onclick=start;
+  $('rew').onclick=()=>{quiz.classList.remove('on');$('watch').hidden=false;vid.currentTime=0;vid.play().catch(()=>{});scrollTo({top:0,behavior:'smooth'})};
+};
+
+const start=()=>{i=0;pts=0;res=[];$('watch').hidden=true;quiz.classList.add('on');scrollTo({top:0});show()};
+
+vid.addEventListener('ended',()=>{try{if(document.fullscreenElement)document.exitFullscreen();localStorage.setItem(KEY,'1')}catch(e){}start()});
+$('skip').onclick=()=>{vid.pause();start()};
+}
+</script>
+</body>
+</html>
