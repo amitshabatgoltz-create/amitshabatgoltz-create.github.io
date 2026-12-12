@@ -71,6 +71,7 @@ h1{font:400 clamp(26px,6vw,40px)/1.05 "Secular One",Heebo,sans-serif;margin:14px
 <div class="stage" id="stage">
   <video id="main" src="video.mp4" controls playsinline preload="metadata"></video>
   <video id="host" src="talk.mp4" muted loop playsinline preload="auto"></video>
+  <audio id="hello" src="hello.mp3" preload="auto"></audio>
   <audio id="luck" src="luck.mp3" preload="auto"></audio>
   <video id="cheer" src="cheer.mp4" muted playsinline preload="auto"></video>
   <div class="ov">
@@ -163,7 +164,12 @@ const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random(
 /* the presenter moves while the voice speaks */
 const talk=on=>{try{if(on){host.play().catch(()=>{})}else{host.pause()}}catch(e){}};
 let heVoice=null;
-const pickVoice=()=>{try{heVoice=speechSynthesis.getVoices().find(x=>/^(he|iw)/i.test(x.lang))||null}catch(e){}};
+let vPitch=1,vRate=1.12;
+const MALE=/avri|asaf|osher|david|male|גבר|he-il-x-heb|heb-local/i,FEMALE=/carmit|hila|female|אישה|כרמית|הילה/i;
+const pickVoice=()=>{try{const he=speechSynthesis.getVoices().filter(x=>/^(he|iw)/i.test(x.lang));
+  heVoice=he.find(x=>MALE.test(x.name)&&/natural|online|google/i.test(x.name))||he.find(x=>MALE.test(x.name))||he.find(x=>!FEMALE.test(x.name))||he[0]||null;
+  /* a woman's voice is lowered toward the presenter's deep voice; a man's stays natural */
+  vPitch=heVoice&&FEMALE.test(heVoice.name)?.72:heVoice&&MALE.test(heVoice.name)?.95:.85}catch(e){}};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 const say=(t,done)=>{
   clearTimeout(talkT);talk(true);
@@ -171,7 +177,7 @@ const say=(t,done)=>{
   let fin=false;const review=()=>{const bad=QS.filter((_,k)=>res[k]===false);$('rev').innerHTML=bad.length?`<h2>לחזור על זה לפני המבחן</h2>${bad.map(q=>`<p><b>${esc(q.q)}</b><br>${esc(q.a)}</p>`).join('')}<p class="hint">השאלות האלה יחזרו בסבב הבא.</p>`:'<h2>אין טעויות בסבב הזה!</h2>';$('rev').hidden=false};
 const end=()=>{review();if(fin)return;fin=true;clearTimeout(talkT);talk(false);done&&done()};
   if(soundOn&&'speechSynthesis' in window){
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=1.02;u.onend=end;u.onerror=end;speechSynthesis.speak(u);talkT=setTimeout(end,est*2.2+2000);return}catch(e){}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=vRate;u.pitch=vPitch;u.onend=end;u.onerror=end;speechSynthesis.speak(u);talkT=setTimeout(end,est*2.2+2000);return}catch(e){}
   }
   talkT=setTimeout(end,est);
 };
@@ -243,9 +249,10 @@ const begin=intro=>{
     go.classList.add('on');
   }else{go.classList.remove('on');show()}
 };
-$('gobtn').onclick=()=>{go.classList.remove('on');const a=$('luck');
-  if(soundOn){party(true);a.currentTime=0;let done=false;const f=()=>{if(done)return;done=true;party(false);show()};a.onended=f;a.play().catch(f);setTimeout(f,3500)}else show()};
-
+const clip=(id,then)=>{const a=$(id);let done=false;const f=()=>{if(done)return;done=true;talk(false);then()};
+  if(!soundOn)return f();try{a.currentTime=0;talk(true);a.onended=f;a.play().catch(f);setTimeout(f,(a.duration||3)*1000+800)}catch(e){f()}};
+$('gobtn').onclick=()=>{go.classList.remove('on');
+  clip('hello',()=>{party(true);clip('luck',()=>{party(false);show()})})};
 main.addEventListener('ended',()=>{try{if(document.fullscreenElement)document.exitFullscreen();if(main.webkitDisplayingFullscreen)main.webkitExitFullscreen();localStorage.setItem(KEY,'1')}catch(e){}$('skip').hidden=false;begin(true)});
 $('skip').onclick=()=>{begin(true);stage.scrollIntoView({behavior:'smooth',block:'center'})};
 }
